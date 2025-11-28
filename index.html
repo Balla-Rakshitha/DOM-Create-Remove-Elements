@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Creating and Removing Elements</title>
+</head>
+<body>
+
+    <h2>Creating and Removing Elements</h2>
+
+    <!-- Buttons -->
+    <button id="add">Add Paragraph</button>
+    <button id="remove">Remove Last Paragraph</button>
+
+    <!-- Container where paragraphs will be added -->
+    <div id="para-container"></div>
+
+    <script>
+        // Get buttons and container div
+        const addBtn = document.getElementById("add");
+        const removeBtn = document.getElementById("remove");
+        const container = document.getElementById("para-container");
+
+        // -------- Function to ADD paragraph -------- //
+        addBtn.addEventListener("click", function() {
+            // Create a new <p> element
+            const newPara = document.createElement("p");
+
+            // Add text inside the paragraph
+            newPara.textContent = "This is a new paragraph.";
+
+            // Append the paragraph to the container div
+            container.appendChild(newPara);
+        });
+
+        // -------- Function to REMOVE last paragraph -------- //
+        removeBtn.addEventListener("click", function() {
+            // Get the last child of the container
+            const lastPara = container.lastChild;
+
+            // Remove only if a paragraph exists
+            if (lastPara) {
+                container.removeChild(lastPara);
+            }
+        });
+    </script>
+
+</body>
+</html>
